@@ -191,6 +191,49 @@ async function api(req,res,u){const p=u.pathname.split('/').filter(Boolean).slic
   return J(res,404,{error:'not found'})}
 // ---- static / SPA ----
 const INDEX=fs.readFileSync(path.join(PUB,'index.html'));
+// ---- per-route metadata (title, description, canonical, JSON-LD) ----
+const ROUTE_META={
+ '/':['هداية إسلامية | منصة إسلامية شاملة','منصة إسلامية مستقلة مجانية بلا إعلانات: القرآن الكريم بالرسم العثماني والتفسير الميسر، الحديث النبوي، الأذكار، الفقه، المقالات، والتلاوات.'],
+ '/quran':['القرآن الكريم','المصحف كاملًا بالرسم العثماني مع التفسير الميسر والصوت لكل آية.'],
+ '/hadith':['الحديث النبوي','الأربعون النووية وصحيحا البخاري ومسلم والسنن بأحكام المحدّثين منسوبة بأسمائهم.'],
+ '/adhkar':['الأذكار والأدعية','أذكار الصباح والمساء والنوم والسفر والطعام والمسجد وغيرها بنصوصها ومصادرها.'],
+ '/fiqh':['الفقه وأحاديث الأحكام','أحاديث الأحكام مرتبة على الأبواب الفقهية من كتب السنة.'],
+ '/articles':['مقالات إسلامية','مقالات بمراجع من القرآن والسنة.'],
+ '/media':['مكتبة الوسائط','تلاوات القرآن الكريم بأصوات القرّاء، والإذاعات المباشرة.'],
+ '/radio':['الإذاعات المباشرة','بث مباشر لمحطات القرآن الكريم.'],
+ '/prayer':['مواقيت الصلاة والقبلة','مواقيت الصلاة حسب مدينتك واتجاه القبلة.'],
+ '/ask':['اسأل المكتبة','بحث في نصوص القرآن والتفسير والحديث داخل المنصة.'],
+ '/sources':['المصادر والتراخيص','مصادر النصوص والصوت وحالة الأذونات كما أقرّها مالك المنصة.'],
+ '/about':['عن المنصة','هداية إسلامية: منصة مستقلة مجانية بلا إعلانات.'],
+ '/contact':['اتصل بنا','نموذج التواصل مع إدارة منصة هداية إسلامية.'],
+ '/privacy':['سياسة الخصوصية','ما تجمعه المنصة من بيانات وكيف يُحفظ ويُحذف.'],
+ '/terms':['شروط الاستخدام','شروط استخدام منصة هداية إسلامية.'],
+ '/community':['المجتمع','منتدى المنصة، وكل موضوع ورد قيد المراجعة قبل النشر.'],
+ '/search':['البحث في الموقع','البحث في القرآن والحديث والأذكار والمقالات.'],
+ '/qibla':['اتجاه القبلة','اتجاه القبلة من موقعك الحالي.'],
+};
+function metaFor(pathname){
+  const p=pathname.replace(/\/+$/,'')||'/';
+  let t=ROUTE_META[p];
+  if(!t){const seg=p.split('/').filter(Boolean);
+    if(seg[0]==='quran'&&seg[1]&&Q.surahs[+seg[1]-1]){const S=Q.surahs[+seg[1]-1];t=['سورة '+S.name,'قراءة سورة '+S.name+' بالرسم العثماني مع التفسير الميسر والصوت.']}
+    else if(seg[0]==='hadith'&&seg[1]&&H[seg[1]])t=[H[seg[1]].name,'أحاديث '+H[seg[1]].name+' كاملة بالنص والرقم.'];
+    else if(seg[0]==='articles'&&seg[1]){const a=(CFG.articles||[]).find(x=>x.slug===seg[1]);if(a)t=[a.title,a.summary||'مقال من منصة هداية إسلامية.']}
+  }
+  return t||ROUTE_META['/'];
+}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function renderIndex(origin,pathname){
+  const p=pathname.replace(/\/+$/,'')||'/';
+  const [t0,desc]=metaFor(p),canonical=origin+p,title=t0.includes('هداية إسلامية')?t0:t0+' | هداية إسلامية';
+  const jsonld=JSON.stringify({'@context':'https://schema.org','@graph':[
+    {'@type':'WebSite',name:'هداية إسلامية',url:origin+'/',inLanguage:'ar',potentialAction:{'@type':'SearchAction',target:origin+'/search?q={search_term_string}','query-input':'required name=search_term_string'}},
+    {'@type':'Organization',name:'هداية إسلامية',url:origin+'/',logo:origin+'/img/og.png'}]}).replace(/</g,'\\u003c');
+  return INDEX.toString('utf8').replace(/__ORIGIN__/g,origin)
+    .replace(/__TITLE__/g,esc(title)).replace(/__DESC__/g,esc(desc))
+    .replace(/__CANONICAL__/g,esc(canonical))
+    .replace('__JSONLD__','<script type="application/ld+json">'+jsonld+'<\/script>');
+}
 const server=http.createServer(async(req,res)=>{try{const u=new URL(req.url,'http://x');
   if(u.pathname.startsWith('/api/'))return await api(req,res,u);
   if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405);return res.end()}
@@ -200,7 +243,7 @@ const server=http.createServer(async(req,res)=>{try{const u=new URL(req.url,'htt
   if(f==='/sitemap.xml'){const base=(req.headers['x-forwarded-proto']||'http')+'://'+(req.headers.host||'localhost');const urls=['/','/radio','/ask','/community','/quran','/hadith','/adhkar','/fiqh','/prayer','/articles','/media','/contact','/about','/sources','/privacy','/terms'].concat(Q.surahs.map(s=>'/quran/'+s.n));res.writeHead(200,{'Content-Type':'application/xml; charset=utf-8'});return res.end('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+base+u+'</loc></url>').join('')+'</urlset>')}
   if(path.extname(f)&&!/^\/[^.]*$/.test(f)){res.writeHead(404);return res.end('404')}
   const origin=(req.headers['x-forwarded-proto']||'http')+'://'+(req.headers.host||'localhost');
-  res.writeHead(200,{'Content-Type':MIME['.html'],...SEC});res.end(INDEX.toString('utf8').replace(/__ORIGIN__/g,origin))}catch(e){try{J(res,e.message==='big'?413:500,{error:'error'})}catch(_){}}});
+  res.writeHead(200,{'Content-Type':MIME['.html'],...SEC});res.end(renderIndex(origin,u.pathname))}catch(e){try{J(res,e.message==='big'?413:500,{error:'error'})}catch(_){}}});
 setTimeout(startBuild,3000);
 pullStore()
   .then(()=>{pruneMessages();server.listen(PORT,()=>console.log('هداية إسلامية on http://localhost:'+PORT+' store='+(REMOTE?'postgres':'files'))) })
