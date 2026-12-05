@@ -211,7 +211,7 @@ table.t{width:100%;border-collapse:collapse;font-size:.85em}table.t th,table.t t
 [data-pal=bk]{--g:#0a0a0a;--g2:#e0bd52;--g3:#000;--cream:#0b0b0b;--cream2:#131210;--card:#171510;--ink:#efe7cf;--mut:#a89f86;--line:#4a3d17;--shadow:0 4px 18px rgba(0,0,0,.6);--tt:#e8cb6a;--nav:#000}
 [data-pal=wh]{--g:#0e0e0e;--g2:#8a6a14;--g3:#000;--gold:#c9a227;--gold2:#e2c25f;--cream:#ffffff;--cream2:#f6f3ea;--card:#ffffff;--ink:#1a1a1a;--mut:#5f5a4a;--line:#e5d9aa;--shadow:0 2px 14px rgba(0,0,0,.08);--tt:#111;--nav:#0e0e0e}
 [data-pal]{--fh:Ruqaa,Amiri,serif}
-[data-pal] body{font-family:Tajawal,Naskh,sans-serif;font-size:calc(17px*var(--fs));line-height:1.85}
+[data-pal] body{font-family:Naskh,Amiri,serif;font-size:calc(17px*var(--fs));line-height:1.85}
 [data-pal] h1.pg,[data-pal] .wd h2,[data-pal] .panel h2,[data-pal] .article h2,[data-pal] .surahhead{font-family:var(--fh);color:var(--tt);font-weight:700}
 [data-pal] h1.pg{font-size:2.6em;line-height:1.4;position:relative;padding-bottom:10px}
 [data-pal] h1.pg::after{content:"";display:block;width:90px;height:4px;background:var(--gold);border-radius:3px;margin-top:6px}
@@ -231,10 +231,10 @@ table.t{width:100%;border-collapse:collapse;font-size:.85em}table.t th,table.t t
 [data-pal] .search button{background:var(--gold);color:#000}
 [data-pal] .lang{color:var(--ink)}
 [data-pal] .nav{background:var(--nav);border-top:0;border-bottom:3px solid var(--gold)}
-[data-pal] .nav>ul>li>a,[data-pal] .nav>ul>li>button{font-family:Tajawal;font-weight:500;font-size:.9em;color:#f3ead0}
+[data-pal] .nav>ul>li>a,[data-pal] .nav>ul>li>button{font-family:Naskh,Amiri,serif;font-weight:500;font-size:.9em;color:#f3ead0}
 [data-pal] .nav>ul>li>a.on,[data-pal] .nav>ul>li>button.on{background:var(--gold);color:#000;border-radius:0}
-[data-pal] .sub{background:var(--card)}[data-pal] .sub a{font-family:Tajawal;color:var(--ink);font-size:.85em}[data-pal] .sub a:hover{background:var(--cream2)}
-[data-pal] .ham{background:#000;color:var(--gold2);font-family:Tajawal}
+[data-pal] .sub{background:var(--card)}[data-pal] .sub a{font-family:Naskh,Amiri,serif;color:var(--ink);font-size:.85em}[data-pal] .sub a:hover{background:var(--cream2)}
+[data-pal] .ham{background:#000;color:var(--gold2);font-family:Naskh,Amiri,serif}
 /* hero */
 [data-pal] .hero{height:380px;background:radial-gradient(ellipse at 50% 35%,#1f1a0c,#000 78%);border-bottom:4px solid var(--gold)}
 [data-pal] .hero::before{content:"";position:absolute;inset:0;background:url(img/pattern.svg);background-size:80px;opacity:.16}
@@ -242,20 +242,20 @@ table.t{width:100%;border-collapse:collapse;font-size:.85em}table.t th,table.t t
 [data-pal] .hero .txt{z-index:2;left:0;right:0;margin:auto;width:auto;top:30px;color:#fff;text-shadow:none}
 [data-pal] .hero h1{font-family:Ruqaa;font-size:118px;line-height:1.3;color:transparent;background:linear-gradient(180deg,#fbeab0,#d9b85c 50%,#9a742a);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
 [data-pal] .hero .s1{font-family:Ruqaa;font-size:1.9em;color:var(--gold2)}
-[data-pal] .hero .s2{color:#e8e1c8;font-family:Tajawal}
+[data-pal] .hero .s2{color:#e8e1c8;font-family:Naskh,Amiri,serif}
 [data-pal] .hero .btn{background:var(--gold);color:#000;border-color:var(--gold2)}
 [data-pal] .hero .lant{z-index:2;height:280px;left:7%}
 /* cards + widgets */
 [data-pal] .card,[data-pal] .wd,[data-pal] .panel{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:14px}
 [data-pal] .card b{font-family:var(--fh);font-size:1.5em;color:var(--tt);font-weight:700}
 [data-pal=bk] .card b{color:var(--gold2)}
-[data-pal] .card small{font-family:Tajawal;color:var(--mut)}
+[data-pal] .card small{font-family:Naskh,Amiri,serif;color:var(--mut)}
 [data-pal] .card .ic{color:var(--gold)}[data-pal] .card .ic,[data-pal] .card svg{stroke:var(--gold)}
 [data-pal] .card .arr{background:var(--gold);color:#000}
 [data-pal] .card:hover{border-color:var(--gold);transform:translateY(-3px)}
 [data-pal] .wd h2{background:#000;color:var(--gold2);font-size:1.5em;border-bottom:3px solid var(--gold);border-radius:12px 12px 0 0}
 [data-pal] .wd h2 svg{stroke:var(--gold2)}
-[data-pal] .btn{background:var(--gold);color:#000;border-color:var(--gold2);font-family:Tajawal;font-weight:700}
+[data-pal] .btn{background:var(--gold);color:#000;border-color:var(--gold2);font-family:Naskh,Amiri,serif;font-weight:700}
 [data-pal] .btn.sm{background:#000;color:var(--gold2);border-color:var(--gold)}
 [data-pal=bk] .btn.sm{background:var(--gold);color:#000}
 [data-pal] .notice{background:var(--cream2);border-color:var(--gold);color:var(--ink)}
@@ -264,7 +264,7 @@ table.t{width:100%;border-collapse:collapse;font-size:.85em}table.t th,table.t t
 @media (max-width:700px){[data-pal] .brand b{font-size:36px}[data-pal] .hero{height:340px}[data-pal] .hero h1{font-size:62px}[data-pal] .hero .s1{font-size:1.25em}[data-pal] .hero .s2{font-size:.85em}[data-pal] .hero .txt{left:4%;right:4%;top:14px}[data-pal] .hero .lant{height:100px;left:1%;opacity:.85}}
 [data-pal=bk] .qv,[data-pal=bk] .pt tr:last-child td{color:var(--gold2)}
 [data-pal=wh] .qv,[data-pal=wh] .pt tr:last-child td{color:#111}
-[data-pal] .pt td{font-family:Tajawal;font-size:.8em}[data-pal] .pt td.next{background:var(--gold);color:#000!important}
+[data-pal] .pt td{font-family:Naskh,Amiri,serif;font-size:.8em}[data-pal] .pt td.next{background:var(--gold);color:#000!important}
 @media (max-width:700px){[data-pal] .top .wrap{justify-content:center}[data-pal] .tools{width:100%}[data-pal] .search{min-width:0;flex:1}[data-pal] .ibtn{width:36px;height:36px}}
 [data-pal] .hero .lant{display:none}
 [data-pal] .brand img{height:62px}
@@ -278,7 +278,7 @@ table.t{width:100%;border-collapse:collapse;font-size:.85em}table.t th,table.t t
 [data-pal] form.panel{padding:18px}
 
 /* Typography replicated from the reference platform (siraj-munira.com, computed styles):
-   headings Amiri 700 (h1 52px, h2 34.4px=2.15em, h3 20.8px=1.3em, h4 16px), body/UI Tajawal,
+   headings Amiri 700 (h1 52px, h2 34.4px=2.15em, h3 20.8px=1.3em, h4 16px), body/UI Noto Naskh,
    paragraph text Amiri 400 1.16em, line-height 1.85. All three fonts are free and local. */
 @font-face{font-family:AmiriH;src:url(fonts/Amiri-Bold.ttf);font-weight:700;font-display:swap}
 @font-face{font-family:AmiriH;src:url(fonts/Amiri-Regular.ttf);font-weight:400;font-display:swap}
@@ -290,7 +290,7 @@ table.t{width:100%;border-collapse:collapse;font-size:.85em}table.t th,table.t t
 [data-pal] .panel h2,[data-pal] .article h2{font-size:1.45em;line-height:1.5}
 [data-pal] .surahhead{font-family:var(--fh);font-weight:700}
 [data-pal] p,[data-pal] .lead{font-family:Amiri,serif;font-size:1.08em;line-height:1.85}
-[data-pal] .hmeta,[data-pal] .notice,[data-pal] small,[data-pal] .crumbs,[data-pal] label,[data-pal] .mini,[data-pal] .badge,[data-pal] .tabs a,[data-pal] .btn,[data-pal] button,[data-pal] input,[data-pal] select,[data-pal] textarea{font-family:Tajawal,sans-serif}
+[data-pal] .hmeta,[data-pal] .notice,[data-pal] small,[data-pal] .crumbs,[data-pal] label,[data-pal] .mini,[data-pal] .badge,[data-pal] .tabs a,[data-pal] .btn,[data-pal] button,[data-pal] input,[data-pal] select,[data-pal] textarea{font-family:Naskh,Amiri,serif}
 [data-pal] .hero h1{font-family:var(--fh);font-weight:700;font-size:64px;line-height:1.3}
 [data-pal] .hero .s1{font-family:var(--fh);font-weight:700;font-size:1.3em}
 [data-pal] .hero .s2{font-family:Amiri,serif;font-size:1.08em}
