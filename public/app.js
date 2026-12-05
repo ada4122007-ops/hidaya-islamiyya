@@ -87,6 +87,7 @@ async function render(){const app=$('#app');const main=h('main',{id:'main',tabin
 }
 function NotFound(msg){return h('div',{class:'panel'},h('h1',{class:'pg'},msg||'الصفحة غير موجودة'),h('p',null,'الصفحة المطلوبة غير متوفرة. ',A('/','العودة إلى الرئيسية')))}
 const setTitle=s=>{document.title=s+' | هداية إسلامية'};
+const hno=x=>String(x&&x.a?x.a:(x?x.n:'')).replace(/\.\d+$/,'');
 /* ---------- prayer times (offline astronomical algorithm; no network) ---------- */
 const METH={egypt:{f:19.5,i:17.5},mwl:{f:18,i:17},isna:{f:15,i:15},makkah:{f:18.5,im:90},karachi:{f:18,i:18},turkey:{f:18,i:17}};
 const D2R=Math.PI/180,sin=d=>Math.sin(d*D2R),cos=d=>Math.cos(d*D2R),tan=d=>Math.tan(d*D2R),acos=x=>Math.acos(x)/D2R,atan=x=>Math.atan(x)/D2R,fix=(a,b)=>{a=a-b*Math.floor(a/b);return a<0?a+b:a};
@@ -127,7 +128,7 @@ async function Home(){
     h('section',{class:'cards','aria-label':'الأقسام'},CARDS.map(([k,ic,href])=>{const c=h('a',{class:'card',href,onclick:nl},svg(IC[ic],'ic'),h('b',null,t(k)),h('small',null,t('d_'+k)),h('span',{class:'arr'},'‹'));return c})),
     h('section',{class:'widgets'},
       h('article',{class:'wd'},h('h2',null,h('span',null,t('ayahw')),svg('M4 5h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v13h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4z','x')),h('div',{class:'in'},h('p',{class:'qv'},'﴿ '+y.t+' ﴾'),h('div',{class:'ref'},'('+y.surah+': '+y.a+')'),A('/quran/'+y.s+'?a='+y.a,{class:'btn sm'},t('tafsirbtn')),pos?A(pos.url,{class:'mini'},'تابع القراءة: '+pos.title):'')),
-      h('article',{class:'wd'},h('h2',null,h('span',null,t('hadithw'))),h('div',{class:'in'},h('p',{class:'had'},hd.t),h('div',{class:'ref'},'('+hd.collection+'، '+hd.n+')'),A('/hadith/'+hd.key+'/'+hd.n,{class:'btn sm'},t('morehad')))),
+      h('article',{class:'wd'},h('h2',null,h('span',null,t('hadithw'))),h('div',{class:'in'},h('p',{class:'had'},hd.t),h('div',{class:'ref'},'('+hd.collection+'، '+hno(hd)+')'),A('/hadith/'+hd.key+'/'+hd.n,{class:'btn sm'},t('morehad')))),
       h('article',{class:'wd'},h('h2',null,h('span',null,t('prayerw')),sel),h('div',{class:'in'},h('div',{class:'ref'},'◉ '+(S.lang==='en'?city.en:city.ar)+' · '+hijri(new Date(),city.tz)),prayerTable(city),A('/prayer',{class:'btn sm'},t('moredet'))))))]}
 function header2(){return h('span')}
 /* fix: A() with attrs object as first child */
@@ -176,14 +177,14 @@ const GN={'Al-Albani':'الألباني','Zubair Ali Zai':'الزبير علي �
 function gradesView(x){if(!x.g||!x.g.length)return '';return h('div',{class:'hmeta',style:'margin-top:6px'},h('b',null,'الحكم (بحسب المحدّثين، كما ورد في المصدر): '),x.g.map(([n,g])=>(GN[n]||n)+': '+(GM[g]||g)).join(' · '))}
 function hadithCard(x,key,name){const bm=()=>BM.get().some(b=>b.k===key+':'+x.n);
   const bb=h('button',{class:'mini'+(bm()?' on':''),onclick:e=>{let v=BM.get();const k=key+':'+x.n;if(bm())v=v.filter(y=>y.k!==k);else v.push({k,title:name+' '+x.n,url:'/hadith/'+key+'/'+x.n});BM.set(v);e.target.classList.toggle('on',bm());e.target.textContent=bm()?'محفوظ ✓':'حفظ'}},bm()?'محفوظ ✓':'حفظ');
-  return h('article',{class:'panel'},h('div',{class:'hmeta'},name+' · رقم '+x.n+(x.a&&x.a!==String(x.n)?' (ويقابله '+x.a+')':'')),h('p',{class:'had'},x.t),gradesView(x),
+  return h('article',{class:'panel'},h('div',{class:'hmeta'},name+' · رقم '+hno(x)),h('p',{class:'had'},x.t),gradesView(x),
     h('div',{class:'acts'},A('/hadith/'+key+'/'+x.n,{class:'mini'},'فتح'),bb,h('button',{class:'mini',onclick:e=>{(navigator.clipboard?navigator.clipboard.writeText(x.t+'\n['+name+' '+x.n+']'):Promise.reject()).then(()=>{e.target.textContent='تم النسخ'},()=>{e.target.textContent='تعذر النسخ'})}},'نسخ')))}
 async function Hadith(w,seg,qs){
-  if(!seg[0]){setTitle('الحديث النبوي');const c=await api('hadith');w.append(h('h1',{class:'pg'},'الحديث النبوي'),h('p',{class:'lead'},'نصوص المصادر الأصلية دون تعديل، مع العزو إلى الكتاب ورقم الحديث.'),
+  if(!seg[0]){setTitle('الحديث النبوي');const c=await api('hadith');w.append(h('h1',{class:'pg'},'الحديث النبوي'),h('p',{class:'lead'},'نصوص المصادر الأصلية دون تعديل، مع العزو إلى الكتاب ورقم الحديث. الأرقام بحسب ترقيم الطبعات المطبوعة، وقد تختلف بحدود حديث أو حديثين عن ترقيم بعض المواقع.'),
     h('div',{class:'grid'},c.map(x=>h('a',{class:'tile',href:'/hadith/'+x.key,onclick:nl},h('span',{class:'no'},'✦'),h('span',null,h('b',null,x.name),h('small',null,x.count+' حديث'))))),
     h('p',{class:'notice'},'درجة الحديث لم تُعرض لأن الكتب المعروضة (الأربعين النووية، صحيحا البخاري ومسلم) أصول صحيحة معتمدة؛ ولا يُضاف غيرها دون توثيق وتخريج.'));return}
   const key=seg[0];
-  if(seg[1]){const x=await api('hadith/'+key+'/'+seg[1]);setTitle(x.collection+' '+x.n);HS.add(x.collection+' '+x.n,'/hadith/'+key+'/'+x.n);w.append(h('div',{class:'crumbs'},A('/hadith','الحديث'),' › ',A('/hadith/'+key,x.collection),' › '+x.n),hadithCard(x,key,x.collection),h('div',{class:'acts'},A('/hadith/'+key+(x.b?'?book='+x.b:''),{class:'mini'},'بقية أحاديث هذا الكتاب')));return}
+  if(seg[1]){const x=await api('hadith/'+key+'/'+seg[1]);setTitle(x.collection+' '+hno(x));HS.add(x.collection+' '+x.n,'/hadith/'+key+'/'+x.n);w.append(h('div',{class:'crumbs'},A('/hadith','الحديث'),' › ',A('/hadith/'+key,x.collection),' › '+hno(x)),hadithCard(x,key,x.collection),h('div',{class:'acts'},A('/hadith/'+key+(x.b?'?book='+x.b:''),{class:'mini'},'بقية أحاديث هذا الكتاب')));return}
   const book=qs.get('book');const page=+qs.get('page')||1;
   const [list,books]=await Promise.all([api('hadith/'+key+'?'+(book!=null?'book='+encodeURIComponent(book)+'&':'')+'page='+page),api('hadith/'+key+'/books')]);
   setTitle(list.name);
@@ -196,7 +197,7 @@ async function Hadith(w,seg,qs){
   w.append(h('div',{class:'pager'},h('button',{disabled:page<=1,onclick:()=>go(go2(page-1))},'السابق'),h('span',null,page+' / '+pages),h('button',{disabled:page>=pages,onclick:()=>go(go2(page+1))},'التالي')))}
 /* ---------- adhkar ---------- */
 function refView(r){if(r.type==='quran')return h('div',{class:'refbox'},r.items.map(y=>h('p',{class:'qv',style:'text-align:center'},'﴿ '+y.t+' ﴾')),h('div',{class:'ref'},r.items[0].surah+': '+r.items[0].a+(r.items.length>1?'-'+r.items[r.items.length-1].a:'')));
-  const x=r.item;return x?h('div',{class:'refbox'},h('p',{class:'had'},x.t),h('div',{class:'ref'},x.collection+'، رقم '+x.n)):h('div')}
+  const x=r.item;return x?h('div',{class:'refbox'},h('p',{class:'had'},x.t),h('div',{class:'ref'},x.collection+'، رقم '+hno(x))):h('div')}
 async function Adhkar(w){setTitle('الأذكار والأدعية');const c=await api('adhkar');w.append(h('h1',{class:'pg'},'الأذكار والأدعية'),h('p',{class:'lead'},'نصوص من القرآن الكريم والصحيحين مع العزو.'));
   c.forEach(cat=>{const p=h('section',{class:'panel',id:cat.id},h('h2',{style:'margin:0 0 8px;font-family:var(--fh,Amiri);font-size:1.15em'},cat.title),cat.note?h('p',{class:'notice'},cat.note):'');
     cat.items.forEach(it=>p.append(h('details',{id:it.id},h('summary',{style:'cursor:pointer;font-family:Kufi;font-size:.75em;padding:4px 0'},it.title),it.refs.map(refView))));w.append(p)});
@@ -325,7 +326,7 @@ async function Ask(w,seg,qs){setTitle('اسأل المكتبة');const q=qs.get(
   if(!q)return;const r=await api('ask?q='+encodeURIComponent(q));
   w.append(h('p',{class:'notice'},r.note));
   w.append(h('h2',{style:'font-family:Ruqaa,Amiri'},'من القرآن الكريم'),...(r.quran.length?r.quran.map(x=>h('div',{class:'panel',style:'margin-bottom:8px'},h('p',{class:'qv',style:'font-size:1.3em'},'﴿ '+x.t+' ﴾'),h('div',{class:'ref'},'('+x.surah+': '+x.a+')'),h('p',{class:'hmeta'},'التفسير الميسر: '+x.tf),A('/quran/'+x.s+'?a='+x.a,{class:'mini'},'فتح في المصحف'))):[h('p',null,'لا نتائج.')]));
-  w.append(h('h2',{style:'font-family:Ruqaa,Amiri'},'من كتب الحديث'),...(r.hadith.length?r.hadith.map(x=>h('div',{class:'panel',style:'margin-bottom:8px'},h('p',{class:'had'},x.t),h('div',{class:'ref'},'('+x.collection+'، '+x.n+')'),gradesView(x),A('/hadith/'+x.key+'/'+x.n,{class:'mini'},'فتح الحديث'))):[h('p',null,'لا نتائج.')]))}
+  w.append(h('h2',{style:'font-family:Ruqaa,Amiri'},'من كتب الحديث'),...(r.hadith.length?r.hadith.map(x=>h('div',{class:'panel',style:'margin-bottom:8px'},h('p',{class:'had'},x.t),h('div',{class:'ref'},'('+x.collection+'، '+hno(x)+')'),gradesView(x),A('/hadith/'+x.key+'/'+x.n,{class:'mini'},'فتح الحديث'))):[h('p',null,'لا نتائج.')]))}
 let ME=undefined;const me=async(force)=>{if(ME===undefined||force)ME=(await api('auth/me',{credentials:'same-origin'})).username;return ME};
 const jpost=(u,b,m)=>fetch('/api/'+u,{method:m||'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(b||{})}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||'خطأ'),{status:r.status});return j});
 async function Community(w,seg){if(seg[0]==='new')return CommunityNew(w);setTitle('المجتمع');const u=await me();
