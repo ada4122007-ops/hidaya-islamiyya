@@ -11,6 +11,7 @@
 1. Render Dashboard > New > Blueprint، واختر المستودع. يقرأ `render.yaml` تلقائيًا.
 2. الخطة Free، الأمر `node src/server.js`، فحص الصحة `/api/health`.
 3. أول نشر يعطي رابطًا مثل `https://hidaya-islamiyya.onrender.com` مع TLS مجاني.
+3.1 الدخول إلى حساب Render يتم عبر Google فقط (لا كلمة مرور للحساب)، فلا يوجد مدخل في الخزنة له. إن انتهت الجلسة في المتصفح تُفتح من صاحب الحساب بنفسه.
 4. رمز الإدارة يظهر في Environment > `ADMIN_TOKEN`؛ احفظه في مدير كلمات المرور وافتح `/admin`.
 
 قيود خطة Free كما تنص وثائق Render:
