@@ -1,0 +1,8 @@
+raw/
+ref/
+node_modules/
+data/user/
+*.log
+shot.js
+variants.js
+public/og.html
