@@ -301,8 +301,8 @@ table.t{width:100%;border-collapse:collapse;font-size:.85em}table.t th,table.t t
 @media (max-width:600px){[data-pal] .hero h1{font-size:38px}[data-pal] .hero .s1{font-size:1.05em}}
 
 /* ===== cover (hand-drawn SVG, light + dark) ===== */
-[data-pal] .hero{height:420px;background:#000 url(img/cover-dark.svg) center/cover;border-bottom:4px solid var(--gold)}
-[data-pal=wh] .hero{background:#fff url(img/cover-light.svg) center/cover}
+[data-pal] .hero{height:420px;background:#000 url(img/cover-dark.svg) center top/cover;border-bottom:4px solid var(--gold)}
+[data-pal=wh] .hero{background:#fff url(img/cover-light.svg) center top/cover}
 [data-pal] .hero::before{display:none}
 [data-pal] .hero>img.bg,[data-pal] .hero .lant{display:none}
 [data-pal] .hero .txt{top:64px}
