@@ -180,7 +180,7 @@ function hadithCard(x,key,name){const bm=()=>BM.get().some(b=>b.k===key+':'+x.n)
   return h('article',{class:'panel'},h('div',{class:'hmeta'},name+' · رقم '+hno(x)),h('p',{class:'had'},x.t),gradesView(x),
     h('div',{class:'acts'},A('/hadith/'+key+'/'+x.n,{class:'mini'},'فتح'),bb,h('button',{class:'mini',onclick:e=>{(navigator.clipboard?navigator.clipboard.writeText(x.t+'\n['+name+' '+x.n+']'):Promise.reject()).then(()=>{e.target.textContent='تم النسخ'},()=>{e.target.textContent='تعذر النسخ'})}},'نسخ')))}
 async function Hadith(w,seg,qs){
-  if(!seg[0]){setTitle('الحديث النبوي');const c=await api('hadith');w.append(h('h1',{class:'pg'},'الحديث النبوي'),h('p',{class:'lead'},'نصوص المصادر الأصلية دون تعديل، مع العزو إلى الكتاب ورقم الحديث. الأرقام بحسب ترقيم الطبعات المطبوعة، وقد تختلف بحدود حديث أو حديثين عن ترقيم بعض المواقع.'),
+  if(!seg[0]){setTitle('الحديث النبوي');const c=await api('hadith');w.append(h('h1',{class:'pg'},'الحديث النبوي'),h('p',{class:'lead'},'نصوص المصادر الأصلية دون تعديل، مع العزو إلى الكتاب ورقم الحديث. الأرقام بترقيم عبد الباقي، وقد تختلف بحديث أو حديثين عن بعض المواقع، وأكثر ما يظهر الخلاف في صحيح مسلم لأن sunnah.com يعتمد ترقيم دار السلام.'),
     h('div',{class:'grid'},c.map(x=>h('a',{class:'tile',href:'/hadith/'+x.key,onclick:nl},h('span',{class:'no'},'✦'),h('span',null,h('b',null,x.name),h('small',null,x.count+' حديث'))))),
     h('p',{class:'notice'},'درجة الحديث لم تُعرض لأن الكتب المعروضة (الأربعين النووية، صحيحا البخاري ومسلم) أصول صحيحة معتمدة؛ ولا يُضاف غيرها دون توثيق وتخريج.'));return}
   const key=seg[0];
