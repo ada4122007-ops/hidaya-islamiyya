@@ -198,9 +198,9 @@ async function Hadith(w,seg,qs){
 /* ---------- adhkar ---------- */
 function refView(r){if(r.type==='quran')return h('div',{class:'refbox'},r.items.map(y=>h('p',{class:'qv',style:'text-align:center'},'﴿ '+y.t+' ﴾')),h('div',{class:'ref'},r.items[0].surah+': '+r.items[0].a+(r.items.length>1?'-'+r.items[r.items.length-1].a:'')));
   const x=r.item;return x?h('div',{class:'refbox'},h('p',{class:'had'},x.t),h('div',{class:'ref'},x.collection+'، رقم '+hno(x))):h('div')}
-async function Adhkar(w){setTitle('الأذكار والأدعية');const c=await api('adhkar');w.append(h('h1',{class:'pg'},'الأذكار والأدعية'),h('p',{class:'lead'},'نصوص من القرآن الكريم والصحيحين مع العزو.'));
+async function Adhkar(w){setTitle('الأذكار والأدعية');const c=await api('adhkar');w.append(h('h1',{class:'pg'},'الأذكار والأدعية'),h('p',{class:'lead'},'نصوص من القرآن الكريم والصحيحين مع العزو.'),h('nav',{class:'chips',style:'display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px','aria-label':'أقسام الأذكار'},c.map(cat=>h('a',{class:'mini',href:'#'+cat.id,onclick:e=>{e.preventDefault();const el=document.getElementById(cat.id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}},cat.title))));
   c.forEach(cat=>{const p=h('section',{class:'panel',id:cat.id},h('h2',{style:'margin:0 0 8px;font-family:var(--fh,Amiri);font-size:1.15em'},cat.title),cat.note?h('p',{class:'notice'},cat.note):'');
-    cat.items.forEach(it=>p.append(h('details',{id:it.id},h('summary',{style:'cursor:pointer;font-family:Kufi;font-size:.75em;padding:4px 0'},it.title),it.refs.map(refView))));w.append(p)});
+    cat.items.forEach(it=>p.append(h('details',{id:it.id},h('summary',{style:'cursor:pointer;font-family:var(--fh,Amiri);font-size:.95em;padding:5px 0'},it.title),it.refs.map(refView))));w.append(p)});
   let n=+(localStorage.getItem('hd.tasbih')||0);const out=h('b',null,String(n));
   const set=v=>{n=v;out.textContent=n;localStorage.setItem('hd.tasbih',n)};
   w.append(h('section',{class:'panel',id:'counter'},h('h2',{style:'margin:0 0 8px;font-family:var(--fh,Amiri);font-size:1.15em'},'المسبحة الإلكترونية'),h('div',{class:'counter'},h('button',{class:'mini',onclick:()=>set(0)},'تصفير'),out,h('button',{class:'btn',onclick:()=>set(n+1)},'سبّح +1'),h('button',{class:'mini',onclick:()=>set(Math.max(0,n-1))},'-1'))));
