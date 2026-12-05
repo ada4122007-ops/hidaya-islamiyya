@@ -162,7 +162,7 @@ async function api(req,res,u){const p=u.pathname.split('/').filter(Boolean).slic
     return J(res,200,allArticles().map(a=>articleOut(a,false)))}
   if(p[0]==='media')return J(res,200,{items:allMedia(qs.get('reciter')).filter(x=>(!qs.get('type')||x.type===qs.get('type'))),sourceNote:CFG.mediaNote,reciters:RECS.map(r=>({id:r.id,name:r.name}))});
   if(p[0]==='search')return J(res,200,search(clip(qs.get('q'),80),qs.get('type'),+qs.get('limit')||60));
-  if(p[0]==='health')return J(res,200,{ok:true,uptimeSec:Math.round(process.uptime()),retentionDays:RETENTION_DAYS,reciters:RECS.length,radios:RADIOS.length,store:process.env.DATA_DIR?'custom-dir':'repo-data'});
+  if(p[0]==='health')return J(res,200,{ok:true,uptimeSec:Math.round(process.uptime()),retentionDays:RETENTION_DAYS,reciters:RECS.length,radios:RADIOS.length,store:REMOTE?'supabase':(process.env.DATA_DIR?'custom-dir':'repo-data')});
   if(p[0]==='daily'){const d=dayIndex();const ar=CFG.dailyAyahs[d%CFG.dailyAyahs.length];const nh=pickHadith(d);
     return J(res,200,{ayah:ayah(ar[0],ar[1]),hadith:hadith(nh[0],nh[1]),tafsirNote:'تفسير الميسر (مجمع الملك فهد)'})}
   if(p[0]==='cities')return J(res,200,CFG.cities);
