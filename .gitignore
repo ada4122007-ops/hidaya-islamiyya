@@ -6,3 +6,6 @@ data/user/
 shot.js
 variants.js
 public/og.html
+hidaya-*.png
+*.png
+!public/img/*.png
