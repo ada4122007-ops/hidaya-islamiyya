@@ -28,7 +28,7 @@ const NAV=[
  {k:'home',href:'/'},
  {k:'quran',href:'/quran',sub:[['فهرس السور','/quran'],['البحث في القرآن','/search?type=quran'],['التلاوات الصوتية','/media'],['اسأل المكتبة','/ask']]},
  {k:'hadith',href:'/hadith',sub:[['الأربعون النووية','/hadith/nawawi'],['صحيح البخاري','/hadith/bukhari'],['صحيح مسلم','/hadith/muslim'],['البحث في الأحاديث','/search?type=hadith']]},
- {k:'adhkar',href:'/adhkar',sub:[['أذكار الصباح والمساء','/adhkar#morning-evening'],['أذكار النوم','/adhkar#sleep'],['التسبيح والتحميد','/adhkar#tasbih'],['أدعية من القرآن','/adhkar#quranic-duas'],['أذكار بعد الصلاة','/adhkar#after-prayer'],['أذكار السفر والنزول','/adhkar#travel'],['المسبحة الإلكترونية','/adhkar#counter']]},
+ {k:'adhkar',href:'/adhkar',sub:[['أذكار الصباح والمساء','/adhkar#morning-evening'],['أذكار النوم','/adhkar#sleep'],['التسبيح والتحميد','/adhkar#tasbih'],['أدعية من القرآن','/adhkar#quranic-duas'],['أدعية نبوية مختارة','/adhkar#prophetic-duas'],['أذكار بعد الصلاة','/adhkar#after-prayer'],['أذكار السفر والنزول','/adhkar#travel'],['المسبحة الإلكترونية','/adhkar#counter']]},
  {k:'fiqh',href:'/fiqh',sub:[['أحاديث الأحكام حسب الأبواب','/fiqh'],['الفتاوى','/fiqh#fatwas'],['مواقيت الصلاة','/prayer']]},
  {k:'articles',href:'/articles',sub:[['جميع المقالات','/articles']]},
  {k:'media',href:'/media',sub:[['التلاوات','/media'],['الإذاعات المباشرة','/radio'],['الروابط والمرئيات','/media?type=link']]},
@@ -198,17 +198,17 @@ async function Hadith(w,seg,qs){
 function refView(r){if(r.type==='quran')return h('div',{class:'refbox'},r.items.map(y=>h('p',{class:'qv',style:'text-align:center'},'﴿ '+y.t+' ﴾')),h('div',{class:'ref'},r.items[0].surah+': '+r.items[0].a+(r.items.length>1?'-'+r.items[r.items.length-1].a:'')));
   const x=r.item;return x?h('div',{class:'refbox'},h('p',{class:'had'},x.t),h('div',{class:'ref'},x.collection+'، رقم '+x.n)):h('div')}
 async function Adhkar(w){setTitle('الأذكار والأدعية');const c=await api('adhkar');w.append(h('h1',{class:'pg'},'الأذكار والأدعية'),h('p',{class:'lead'},'نصوص من القرآن الكريم والصحيحين مع العزو.'));
-  c.forEach(cat=>{const p=h('section',{class:'panel',id:cat.id},h('h2',{style:'margin:0 0 8px;font-family:Kufi;font-size:1em'},cat.title),cat.note?h('p',{class:'notice'},cat.note):'');
+  c.forEach(cat=>{const p=h('section',{class:'panel',id:cat.id},h('h2',{style:'margin:0 0 8px;font-family:var(--fh,Amiri);font-size:1.15em'},cat.title),cat.note?h('p',{class:'notice'},cat.note):'');
     cat.items.forEach(it=>p.append(h('details',{id:it.id},h('summary',{style:'cursor:pointer;font-family:Kufi;font-size:.75em;padding:4px 0'},it.title),it.refs.map(refView))));w.append(p)});
   let n=+(localStorage.getItem('hd.tasbih')||0);const out=h('b',null,String(n));
   const set=v=>{n=v;out.textContent=n;localStorage.setItem('hd.tasbih',n)};
-  w.append(h('section',{class:'panel',id:'counter'},h('h2',{style:'margin:0 0 8px;font-family:Kufi;font-size:1em'},'المسبحة الإلكترونية'),h('div',{class:'counter'},h('button',{class:'mini',onclick:()=>set(0)},'تصفير'),out,h('button',{class:'btn',onclick:()=>set(n+1)},'سبّح +1'),h('button',{class:'mini',onclick:()=>set(Math.max(0,n-1))},'-1'))));
+  w.append(h('section',{class:'panel',id:'counter'},h('h2',{style:'margin:0 0 8px;font-family:var(--fh,Amiri);font-size:1.15em'},'المسبحة الإلكترونية'),h('div',{class:'counter'},h('button',{class:'mini',onclick:()=>set(0)},'تصفير'),out,h('button',{class:'btn',onclick:()=>set(n+1)},'سبّح +1'),h('button',{class:'mini',onclick:()=>set(Math.max(0,n-1))},'-1'))));
   if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el){if(el.tagName==='DETAILS')el.open=true;setTimeout(()=>el.scrollIntoView(),50)}}}
 /* ---------- fiqh ---------- */
 async function Fiqh(w){setTitle('الفقه والفتاوى');const [d,f]=await Promise.all([api('fiqh/topics'),api('fiqh/fatwas')]);
   w.append(h('h1',{class:'pg'},'الفقه والفتاوى'),h('p',{class:'notice'},d.note));
-  d.topics.forEach(tp=>w.append(h('section',{class:'panel'},h('h2',{style:'margin:0 0 8px;font-family:Kufi;font-size:1em'},tp.title),h('div',{class:'grid'},tp.books.map(b=>h('a',{class:'tile',href:'/hadith/bukhari?book='+b.id,onclick:nl},h('span',{class:'no'},b.id),h('span',null,h('b',null,'كتاب '+b.ar),h('small',null,b.count+' حديث'))))))));
-  const sec=h('section',{class:'panel',id:'fatwas'},h('h2',{style:'margin:0 0 8px;font-family:Kufi;font-size:1em'},'الفتاوى'));
+  d.topics.forEach(tp=>w.append(h('section',{class:'panel'},h('h2',{style:'margin:0 0 8px;font-family:var(--fh,Amiri);font-size:1.15em'},tp.title),h('div',{class:'grid'},tp.books.map(b=>h('a',{class:'tile',href:'/hadith/bukhari?book='+b.id,onclick:nl},h('span',{class:'no'},b.id),h('span',null,h('b',null,'كتاب '+b.ar),h('small',null,b.count+' حديث'))))))));
+  const sec=h('section',{class:'panel',id:'fatwas'},h('h2',{style:'margin:0 0 8px;font-family:var(--fh,Amiri);font-size:1.15em'},'الفتاوى'));
   if(!f.items.length)sec.append(h('p',null,'لا توجد فتاوى منشورة بعد.'),h('p',{class:'notice'},f.note+' عند إضافة فتوى يلزم إدخال اسم المفتي أو الجهة والمصدر.'));
   f.items.forEach(x=>sec.append(h('div',{class:'refbox'},h('b',null,x.question),h('p',null,x.answer),h('div',{class:'ref'},x.scholar+' · '+x.source+' · '+x.date))));w.append(sec)}
 async function Prayer(w){setTitle('مواقيت الصلاة');const cities=await cityList();const city=cities.find(c=>c.id===S.city)||cities[0];
@@ -223,7 +223,7 @@ function qiblaView(city){const b=qiblaBearing(city.lat,city.lon);const arrow=h('
   const ring=h('div',{style:'position:relative;width:140px;height:140px;border:3px solid var(--gold);border-radius:50%;margin:8px auto;background:var(--cream2)'},h('span',{style:'position:absolute;top:-1px;left:calc(50% - 6px);font-family:Kufi;font-size:.6em'},'N'),arrow);
   const note=h('div',{class:'hmeta',style:'text-align:center'},'اتجاه القبلة من '+city.ar+': '+b.toFixed(1)+'° من الشمال الحقيقي (باتجاه عقارب الساعة).');
   const btn=h('button',{class:'mini',onclick:async()=>{try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission();window.addEventListener('deviceorientationabsolute',ev=>{if(ev.alpha!=null)arrow.style.transform='rotate('+(b-(360-ev.alpha))+'deg)'});window.addEventListener('deviceorientation',ev=>{const hd=ev.webkitCompassHeading;if(hd!=null)arrow.style.transform='rotate('+(b-hd)+'deg)'});btn.textContent='البوصلة تعمل (حرّك الجهاز)'}catch(e){btn.textContent='تعذر الوصول للبوصلة'}}},'تفعيل بوصلة الجهاز');
-  return h('div',{class:'panel',style:'text-align:center'},h('h2',{style:'margin:0;font-family:Kufi;font-size:.9em'},'اتجاه القبلة'),ring,note,btn)}
+  return h('div',{class:'panel',style:'text-align:center'},h('h2',{style:'margin:0;font-family:var(--fh,Amiri);font-size:1.05em'},'اتجاه القبلة'),ring,note,btn)}
 /* ---------- articles ---------- */
 async function Articles(w,seg){
   if(!seg[0]){setTitle('مقالات إسلامية');const a=await api('articles');w.append(h('h1',{class:'pg'},'مقالات إسلامية'),h('p',{class:'lead'},'مقالات مبنية على نصوص موثقة. كل مقالة تحمل حالتها ومصادرها.'),
