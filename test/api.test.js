@@ -37,7 +37,7 @@ await T('nawawi 1 intentions',async()=>{const r=await j('/api/hadith/nawawi/1');
 await T('bukhari paging',async()=>{const r=await j('/api/hadith/bukhari?book=4&page=2');assert.equal(r.b.items.length,20);assert(r.b.total>50)});
 await T('hadith no <br>',async()=>{const r=await j('/api/hadith/bukhari/6306');assert(!/<br/i.test(r.b.t))});
 await T('books arabic names',async()=>{const r=await j('/api/hadith/bukhari/books');assert.equal(r.b.find(x=>x.id===4).ar,'الوضوء')});
-await T('adhkar refs resolved',async()=>{const r=await j('/api/adhkar');const k=r.b[0].items.find(i=>i.id==='ayat-kursi');assert.equal(k.refs[0].items[0].a,255);assert(r.b.every(c=>c.items.every(i=>i.refs.every(x=>x.type==='quran'?x.items.length:x.item))))});
+await T('adhkar refs resolved',async()=>{const r=await j('/api/adhkar');const k=r.b.flatMap(c=>c.items).find(i=>i.id==='ayat-kursi');assert.equal(k.refs[0].items[0].a,255);assert(r.b.every(c=>c.items.every(i=>i.refs.every(x=>x.type==='quran'?x.items.length:x.item))))});
 await T('fiqh topics',async()=>{const r=await j('/api/fiqh/topics');assert(r.b.topics.length>=8);assert(r.b.topics.every(t=>t.books.every(b=>b.count>0&&b.ar)))});
 await T('articles resolve refs',async()=>{const r=await j('/api/articles/al-sabr');assert(r.b.blocks.filter(x=>x.ref).length===3);assert(r.b.blocks.filter(x=>x.ref)[0].ref.items[0].a===153)});
 await T('media 114 surahs https',async()=>{const r=await j('/api/media');assert.equal(r.b.items.length,114);assert(r.b.items.every(i=>i.url.startsWith('https://')));assert.equal(r.b.reciters.length>=50,true)});
