@@ -223,6 +223,29 @@ function metaFor(pathname){
   return t||ROUTE_META['/'];
 }
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+// ---- server-side content for crawlers and first paint (client app replaces #app on boot) ----
+const NAVS=[['/quran','القرآن الكريم'],['/hadith','الحديث النبوي'],['/adhkar','الأذكار والأدعية'],['/fiqh','الفقه'],['/articles','مقالات'],['/media','الوسائط'],['/prayer','مواقيت الصلاة'],['/ask','اسأل المكتبة'],['/sources','المصادر'],['/about','عن المنصة']];
+const ssrNav=()=>'<nav aria-label="التنقل الرئيسي"><a href="/">الرئيسية</a> '+NAVS.map(n=>'<a href="'+n[0]+'">'+esc(n[1])+'</a>').join(' ')+'</nav>';
+function ssrBody(pathname){
+  const p=pathname.replace(/\/+$/,'')||'/';const seg=p.split('/').filter(Boolean);
+  const [t0,desc]=metaFor(p);let h='';
+  try{
+    if(p==='/'){const d=dayIndex(),ar=CFG.dailyAyahs[d%CFG.dailyAyahs.length],y=ayah(ar[0],ar[1]);
+      h='<h1>هداية إسلامية</h1><p>'+esc(desc)+'</p>'+(y?'<section><h2>آية اليوم</h2><blockquote>'+esc(y.t)+' ﴿'+esc(y.surah)+': '+y.a+'﴾</blockquote></section>':'')+'<ul>'+NAVS.slice(0,6).map(n=>'<li><a href="'+n[0]+'">'+esc(n[1])+'</a></li>').join('')+'</ul>'}
+    else if(p==='/quran'){h='<h1>القرآن الكريم</h1><p>'+esc(desc)+'</p><ol>'+Q.surahs.map(s=>'<li><a href="/quran/'+s.n+'">سورة '+esc(s.name)+'</a> ('+s.count+' آية)</li>').join('')+'</ol>'}
+    else if(seg[0]==='quran'&&seg.length===2&&Q.surahs[+seg[1]-1]){const S=Q.surahs[+seg[1]-1],A=Q.ayahs[S.n-1];
+      h='<h1>سورة '+esc(S.name)+'</h1><p>'+esc(desc)+'</p><section>'+A.map((x,i)=>'<p id="a'+(i+1)+'">'+esc(x.t)+' ﴿'+(i+1)+'﴾</p>').join('')+'</section><section><h2>التفسير الميسر</h2>'+A.map((x,i)=>'<p>'+(i+1)+'. '+esc(x.tf)+'</p>').join('')+'</section>'+(S.n>1?'<a href="/quran/'+(S.n-1)+'">السورة السابقة</a> ':'')+(S.n<114?'<a href="/quran/'+(S.n+1)+'">السورة التالية</a>':'')}
+    else if(p==='/hadith'){h='<h1>الحديث النبوي</h1><p>'+esc(desc)+'</p><ul>'+Object.values(H).map(c=>'<li><a href="/hadith/'+esc(c.key)+'">'+esc(c.name)+'</a> ('+c.items.length+' حديثًا)</li>').join('')+'</ul>'}
+    else if(seg[0]==='hadith'&&seg.length===2&&H[seg[1]]){const c=H[seg[1]];h='<h1>'+esc(c.name)+'</h1><p>'+esc(desc)+'</p>'+c.items.slice(0,20).map(i=>'<article><p>'+esc(i.t)+'</p><p>'+esc(c.name)+' رقم '+i.n+(i.g?' | '+esc(i.g):'')+'</p></article>').join('')}
+    else if(p==='/adhkar'){h='<h1>الأذكار والأدعية</h1><p>'+esc(desc)+'</p>'+CFG.adhkar.map(c=>'<section><h2>'+esc(c.title)+'</h2><ul>'+c.items.map(it=>'<li id="'+esc(it.id)+'">'+esc(it.title)+'</li>').join('')+'</ul></section>').join('')}
+    else if(p==='/fiqh'){h='<h1>الفقه وأحاديث الأحكام</h1><p>'+esc(desc)+'</p><ul>'+CFG.fiqhTopics.map(t=>'<li>'+esc(t.title)+'</li>').join('')+'</ul>'}
+    else if(p==='/articles'){h='<h1>مقالات إسلامية</h1><p>'+esc(desc)+'</p>'+allArticles().map(a=>'<article><h2><a href="/articles/'+encodeURIComponent(a.slug)+'">'+esc(a.title)+'</a></h2><p>'+esc(a.summary||'')+'</p></article>').join('')}
+    else if(seg[0]==='articles'&&seg.length===2){const a=allArticles().find(x=>x.slug===decodeURIComponent(seg[1]));if(a){const o=articleOut(a,true);
+      h='<article><h1>'+esc(a.title)+'</h1><p>'+esc([a.category,a.date,a.author].filter(Boolean).join(' · '))+'</p>'+o.blocks.map(b=>b.ref?(b.ref.type==='quran'?'<blockquote>'+b.ref.items.map(y=>esc(y.t)+' ﴿'+esc(y.surah)+': '+y.a+'﴾').join(' ')+'</blockquote>':(b.ref.item?'<blockquote>'+esc(b.ref.item.t)+' ('+esc(b.ref.item.collection)+' رقم '+b.ref.item.n+')</blockquote>':'')):'<p>'+esc(b.p)+'</p>').join('')+'</article>'}}
+    else{h='<h1>'+esc(t0)+'</h1><p>'+esc(desc)+'</p>'}
+  }catch(e){h='<h1>'+esc(t0)+'</h1><p>'+esc(desc)+'</p>'}
+  return '<div id="ssr">'+ssrNav()+'<main>'+h+'</main></div>'}
 function renderIndex(origin,pathname){
   const p=pathname.replace(/\/+$/,'')||'/';
   const [t0,desc]=metaFor(p),canonical=origin+p,title=t0.includes('هداية إسلامية')?t0:t0+' | هداية إسلامية';
@@ -232,6 +255,7 @@ function renderIndex(origin,pathname){
   return INDEX.toString('utf8').replace(/__ORIGIN__/g,origin)
     .replace(/__TITLE__/g,esc(title)).replace(/__DESC__/g,esc(desc))
     .replace(/__CANONICAL__/g,esc(canonical))
+    .replace('<div id="app"></div>',()=>'<div id="app">'+ssrBody(pathname)+'</div>')
     .replace('__JSONLD__','<script type="application/ld+json">'+jsonld+'<\/script>');
 }
 const server=http.createServer(async(req,res)=>{try{const u=new URL(req.url,'http://x');
