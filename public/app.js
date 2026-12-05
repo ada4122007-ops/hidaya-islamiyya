@@ -28,7 +28,7 @@ const NAV=[
  {k:'home',href:'/'},
  {k:'quran',href:'/quran',sub:[['فهرس السور','/quran'],['البحث في القرآن','/search?type=quran'],['التلاوات الصوتية','/media'],['اسأل المكتبة','/ask']]},
  {k:'hadith',href:'/hadith',sub:[['الأربعون النووية','/hadith/nawawi'],['صحيح البخاري','/hadith/bukhari'],['صحيح مسلم','/hadith/muslim'],['البحث في الأحاديث','/search?type=hadith']]},
- {k:'adhkar',href:'/adhkar',sub:[['أذكار الصباح والمساء','/adhkar#morning-evening'],['أذكار النوم','/adhkar#sleep'],['التسبيح والتحميد','/adhkar#tasbih'],['أدعية من القرآن','/adhkar#quranic-duas'],['المسبحة الإلكترونية','/adhkar#counter']]},
+ {k:'adhkar',href:'/adhkar',sub:[['أذكار الصباح والمساء','/adhkar#morning-evening'],['أذكار النوم','/adhkar#sleep'],['التسبيح والتحميد','/adhkar#tasbih'],['أدعية من القرآن','/adhkar#quranic-duas'],['أذكار بعد الصلاة','/adhkar#after-prayer'],['أذكار السفر والنزول','/adhkar#travel'],['المسبحة الإلكترونية','/adhkar#counter']]},
  {k:'fiqh',href:'/fiqh',sub:[['أحاديث الأحكام حسب الأبواب','/fiqh'],['الفتاوى','/fiqh#fatwas'],['مواقيت الصلاة','/prayer']]},
  {k:'articles',href:'/articles',sub:[['جميع المقالات','/articles']]},
  {k:'media',href:'/media',sub:[['التلاوات','/media'],['الإذاعات المباشرة','/radio'],['الروابط والمرئيات','/media?type=link']]},
